@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TLV>
+    <!-- Category 21: ADS-B -->
+    <category cat="21" name="ADS-B Target Reports" version="2.5">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the radar station</definition>
+        </dataitem>
+        <dataitem frn="2" id="040" format="extended" length="1">
+            <name>Target Report Descriptor</name>
+            <definition>Type and properties of the target report</definition>
+        </dataitem>
+        <dataitem frn="3" id="161" format="fixed" length="2">
+            <name>Track Number</name>
+            <definition>Unique reference to a track record</definition>
+        </dataitem>
+    </category>
+
+    <!-- Category 48: Monoradar -->
+    <category cat="48" name="Monoradar Target Reports" version="1.27">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the radar station</definition>
+        </dataitem>
+        <dataitem frn="2" id="020" format="fixed" length="3">
+            <name>Target Report Descriptor</name>
+            <definition>Type and characteristics of the target</definition>
+        </dataitem>
+        <dataitem frn="3" id="040" format="fixed" length="4">
+            <name>Measured Position in Polar Co-ordinates</name>
+            <definition>Measured position in polar coordinates</definition>
+        </dataitem>
+    </category>
+
+    <!-- Category 62: System Track Data -->
+    <category cat="62" name="System Track Data" version="1.18">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+        </dataitem>
+        <dataitem frn="2" id="015" format="fixed" length="1">
+            <name>Service Identification</name>
+            <definition>Identification of the service</definition>
+        </dataitem>
+        <dataitem frn="3" id="070" format="fixed" length="3">
+            <name>Time Of Track Information</name>
+            <definition>Absolute time stamping</definition>
+        </dataitem>
+    </category>
+</TLV>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TLV>
+    <!-- Category 1: Example category -->
+    <category cat="1" name="Category 1 Data" version="1.0">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code (8 bits)</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code (8 bits)</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="2" id="020" format="fixed" length="1">
+            <name>Message Type</name>
+            <definition>Type of the message</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>TYP</name>
+                <desc>Message Type (8 bits)</desc>
+            </field>
+        </dataitem>
+    </category>
+
+    <!-- Category 2: Different structure -->
+    <category cat="2" name="Category 2 Data" version="1.0">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="2" id="030" format="fixed" length="3">
+            <name>Time of Day</name>
+            <definition>Time of day in seconds</definition>
+            <field octet="1-3" msb="23" lsb="0">
+                <name>TOD</name>
+                <desc>Time of Day (24 bits, LSB = 1/128 s)</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="3" id="040" format="fixed" length="4">
+            <name>Position</name>
+            <definition>Position coordinates</definition>
+            <field octet="1-2" msb="15" lsb="0">
+                <name>X</name>
+                <desc>X coordinate (16 bits)</desc>
+            </field>
+            <field octet="3-4" msb="15" lsb="0">
+                <name>Y</name>
+                <desc>Y coordinate (16 bits)</desc>
+            </field>
+        </dataitem>
+    </category>
+
+    <!-- Category 3: Extended type example -->
+    <category cat="3" name="Category 3 Data" version="1.0">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="2" id="020" format="extended" length="1">
+            <name>Target Status</name>
+            <definition>Status information with extensions</definition>
+            <field octet="1" msb="7" lsb="5">
+                <name>STS</name>
+                <desc>Status (3 bits)</desc>
+            </field>
+            <field octet="1" msb="4" lsb="1">
+                <name>FLAGS</name>
+                <desc>Status flags (4 bits)</desc>
+            </field>
+            <field octet="1" msb="0" lsb="0">
+                <name>FX</name>
+                <desc>Extension bit</desc>
+            </field>
+        </dataitem>
+    </category>
+
+    <!-- Category 4: Repetitive type example -->
+    <category cat="4" name="Category 4 Data" version="1.0">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="2" id="030" format="repetitive">
+            <name>Track Data</name>
+            <definition>Repetitive track information</definition>
+            <itemLength>4</itemLength>
+            <field octet="1-2" msb="15" lsb="0">
+                <name>TRACK_ID</name>
+                <desc>Track identifier (16 bits)</desc>
+            </field>
+            <field octet="3-4" msb="15" lsb="0">
+                <name>TRACK_STATUS</name>
+                <desc>Track status (16 bits)</desc>
+            </field>
+        </dataitem>
+    </category>
+
+    <!-- Category 5: Mixed types -->
+    <category cat="5" name="Category 5 Data" version="1.0">
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the system</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="2" id="020" format="fixed" length="2">
+            <name>Status Word</name>
+            <definition>16-bit status information</definition>
+            <field octet="1" msb="7" lsb="7">
+                <name>BIT7</name>
+                <desc>Bit 7 (1 bit)</desc>
+            </field>
+            <field octet="1" msb="6" lsb="4">
+                <name>FIELD1</name>
+                <desc>Field 1 (3 bits)</desc>
+            </field>
+            <field octet="1" msb="3" lsb="0">
+                <name>FIELD2</name>
+                <desc>Field 2 (4 bits)</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>FIELD3</name>
+                <desc>Field 3 (8 bits)</desc>
+            </field>
+        </dataitem>
+
+        <dataitem frn="3" id="030" format="fixed" length="6">
+            <name>Position WGS-84</name>
+            <definition>Latitude and Longitude</definition>
+            <field octet="1-3" msb="23" lsb="0">
+                <name>LAT</name>
+                <desc>Latitude (24 bits signed, LSB = 180/2^23 degrees)</desc>
+            </field>
+            <field octet="4-6" msb="23" lsb="0">
+                <name>LON</name>
+                <desc>Longitude (24 bits signed, LSB = 180/2^23 degrees)</desc>
+            </field>
+        </dataitem>
+    </category>
+</TLV>

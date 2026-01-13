@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TLV>
+    <category cat="21" name="ADS-B Target Reports" version="2.5">
+        <!-- I021/010: Data Source Identifier -->
+        <dataitem frn="1" id="010" format="fixed" length="2">
+            <name>Data Source Identifier</name>
+            <definition>Identification of the radar station from which the data is received</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/040: Target Report Descriptor -->
+        <dataitem frn="2" id="040" format="extended" length="1">
+            <name>Target Report Descriptor</name>
+            <definition>Type and properties of the target report</definition>
+            <field octet="1" msb="7" lsb="6">
+                <name>ATP</name>
+                <desc>Address Type (24-bit ICAO, surface, anonymous)</desc>
+            </field>
+            <field octet="1" msb="5" lsb="4">
+                <name>ARC</name>
+                <desc>Altitude Reporting Capability</desc>
+            </field>
+            <field octet="1" msb="3" lsb="3">
+                <name>RC</name>
+                <desc>Range Check</desc>
+            </field>
+            <field octet="1" msb="2" lsb="2">
+                <name>RAB</name>
+                <desc>Report Type</desc>
+            </field>
+            <field octet="1" msb="0" lsb="0">
+                <name>FX</name>
+                <desc>Field Extension Indicator</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/161: Track Number -->
+        <dataitem frn="3" id="161" format="fixed" length="2">
+            <name>Track Number</name>
+            <definition>An integer value representing a unique reference to a track record</definition>
+            <field octet="1-2" msb="15" lsb="0">
+                <name>TRK</name>
+                <desc>Track Number (0-65535)</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/015: Service Identification -->
+        <dataitem frn="4" id="015" format="fixed" length="1">
+            <name>Service Identification</name>
+            <definition>Identification of the service provided to one or more users</definition>
+            <field octet="1" msb="7" lsb="0">
+                <name>SI</name>
+                <desc>Service Identification</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/071: Time of Applicability for Position -->
+        <dataitem frn="5" id="071" format="fixed" length="3">
+            <name>Time of Applicability for Position</name>
+            <definition>Time of applicability for the position in 1/128 s</definition>
+            <field octet="1-3" msb="23" lsb="0">
+                <name>TOA</name>
+                <desc>Time of Applicability (LSB = 1/128 s)</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/130: Position in WGS-84 Co-ordinates -->
+        <dataitem frn="6" id="130" format="fixed" length="6">
+            <name>Position in WGS-84 Co-ordinates</name>
+            <definition>Position in WGS-84 Coordinates (LAT/LON)</definition>
+            <field octet="1-3" msb="23" lsb="0">
+                <name>LAT</name>
+                <desc>Latitude in WGS-84 (LSB = 180/2^23 degrees)</desc>
+            </field>
+            <field octet="4-6" msb="23" lsb="0">
+                <name>LON</name>
+                <desc>Longitude in WGS-84 (LSB = 180/2^23 degrees)</desc>
+            </field>
+        </dataitem>
+
+        <!-- I021/080: Target Address -->
+        <dataitem frn="11" id="080" format="fixed" length="3">
+            <name>Target Address</name>
+            <definition>Target address (24-bit ICAO address)</definition>
+            <field octet="1-3" msb="23" lsb="0">
+                <name>ADR</name>
+                <desc>Target Address (ICAO 24-bit address)</desc>
+            </field>
+        </dataitem>
+    </category>
+</TLV>
