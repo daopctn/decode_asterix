@@ -39,9 +39,9 @@ DecodedMessage AsterixDecoder::decode(const ByteVector& data, size_t size) {
 DecodedMessage AsterixDecoder::realDecode(const ByteVector& data, size_t offset, size_t size) {
     DecodedMessage message;
 
-    // Decode multiple records if present
+    // Decode multiple category blocks
     while (offset < size) {
-        // Parse message header
+        // Parse category block header
         MessageHeader header = parseHeader(data, offset);
         if (header.status != Success) {
             message.status = header.status;
@@ -57,16 +57,29 @@ DecodedMessage AsterixDecoder::realDecode(const ByteVector& data, size_t offset,
             break;
         }
 
-        // Decode the record (skip category and length bytes)
-        DecodedRecord record = decoder->decodeRecord(data, offset + 3);  // +3 for CAT(1) + LEN(2)
+        // Calculate end of this category block
+        size_t blockEnd = offset + header.length;
+        size_t recordOffset = offset + 3;  // Skip CAT(1) + LEN(2)
 
-        record.category = header.category;
-        record.totalLength = header.length;
+        // Decode ALL records within this category block
+        while (recordOffset < blockEnd) {
+            DecodedRecord record = decoder->decodeRecord(data, recordOffset);
 
-        message.records.push_back(record);
+            if (record.status != Success) {
+                message.status = record.status;
+                message.errorMessage = record.errorMessage;
+                break;
+            }
 
-        // Move to next record
-        offset += header.length;
+            record.category = header.category;
+            message.records.push_back(record);
+
+            // Move to next record within this block
+            recordOffset += record.totalLength;
+        }
+
+        // Move to next category block
+        offset = blockEnd;
     }
 
     if (message.records.empty() && message.status == Success) {

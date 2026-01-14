@@ -25,6 +25,7 @@ set(ASTERIX_SOURCES
     src/category_manager.cpp
     src/category_decoder.cpp
     src/decoder.cpp
+    src/semantic_decoder.cpp
 )
 
 # Create library
