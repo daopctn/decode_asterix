@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TLV>
+    <!-- Example Category with Field Groups -->
+    <category cat="99" name="Test Category with Groups" version="1.0">
+
+        <!-- Data Item with grouped fields -->
+        <dataitem frn="1" id="010" format="fixed" length="6">
+            <name>Target Information</name>
+            <definition>Complete target information with grouped fields</definition>
+
+            <!-- Data Source Group -->
+            <field octet="1" msb="7" lsb="0" group="Data Source">
+                <name>SAC</name>
+                <desc>System Area Code</desc>
+            </field>
+            <field octet="2" msb="7" lsb="0" group="Data Source">
+                <name>SIC</name>
+                <desc>System Identification Code</desc>
+            </field>
+
+            <!-- Position Group -->
+            <field octet="3-4" msb="15" lsb="0" group="Position">
+                <name>X</name>
+                <desc>X coordinate (16 bits)</desc>
+            </field>
+            <field octet="5-6" msb="15" lsb="0" group="Position">
+                <name>Y</name>
+                <desc>Y coordinate (16 bits)</desc>
+            </field>
+        </dataitem>
+
+        <!-- Data Item with mixed grouped and ungrouped fields -->
+        <dataitem frn="2" id="020" format="fixed" length="4">
+            <name>Status and Velocity</name>
+            <definition>Status flags and velocity information</definition>
+
+            <!-- Status Flags Group -->
+            <field octet="1" msb="7" lsb="7" group="Status Flags">
+                <name>VALID</name>
+                <desc>Data valid flag</desc>
+            </field>
+            <field octet="1" msb="6" lsb="6" group="Status Flags">
+                <name>TRACK</name>
+                <desc>Track established flag</desc>
+            </field>
+            <field octet="1" msb="5" lsb="5" group="Status Flags">
+                <name>WARNING</name>
+                <desc>Warning flag</desc>
+            </field>
+
+            <!-- Mode field (ungrouped) -->
+            <field octet="1" msb="4" lsb="0">
+                <name>MODE</name>
+                <desc>Operating mode (5 bits)</desc>
+            </field>
+
+            <!-- Velocity Group -->
+            <field octet="2-3" msb="15" lsb="0" group="Velocity">
+                <name>VX</name>
+                <desc>X velocity component</desc>
+            </field>
+            <field octet="4" msb="7" lsb="0" group="Velocity">
+                <name>VY</name>
+                <desc>Y velocity component</desc>
+            </field>
+        </dataitem>
+
+    </category>
+</TLV>

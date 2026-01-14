@@ -28,6 +28,9 @@ private:
     // Parse data item element
     XmlDataItem parseDataItem(const QDomElement& dataItemElement);
 
+    // Parse field element
+    XmlField parseField(const QDomElement& fieldElement);
+
     // Parse data item type from XML
     DataItemType parseDataItemType(const QString& typeStr);
 

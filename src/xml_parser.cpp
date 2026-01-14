@@ -249,6 +249,14 @@ XmlDataItem XmlParser::parseDataItem(const QDomElement& dataItemElement) {
             break;
     }
 
+    // Parse field definitions
+    QDomElement fieldElement = dataItemElement.firstChildElement("field");
+    while (!fieldElement.isNull()) {
+        XmlField field = parseField(fieldElement);
+        item.fields.push_back(field);
+        fieldElement = fieldElement.nextSiblingElement("field");
+    }
+
     return item;
 }
 
@@ -264,6 +272,50 @@ DataItemType XmlParser::parseDataItemType(const QString& typeStr) {
     }
 
     return Fixed; // Default
+}
+
+XmlField XmlParser::parseField(const QDomElement& fieldElement) {
+    XmlField field;
+
+    // Parse attributes
+    field.octet = getAttribute(fieldElement, "octet", "").toStdString();
+    field.msb = getAttribute(fieldElement, "msb", "0").toInt();
+    field.lsb = getAttribute(fieldElement, "lsb", "0").toInt();
+    field.group = getAttribute(fieldElement, "group", "").toStdString();  // Optional group name
+
+    // Parse child elements
+    field.name = getChildText(fieldElement, "name", "").toStdString();
+
+    // Support both "desc" and "description"
+    field.description = getChildText(fieldElement, "desc", "").toStdString();
+    if (field.description.empty()) {
+        field.description = getChildText(fieldElement, "description", "").toStdString();
+    }
+
+    // Group can also be specified as child element
+    if (field.group.empty()) {
+        field.group = getChildText(fieldElement, "group", "").toStdString();
+    }
+
+    // Compute derived values from octet string
+    // Examples: "1", "1-2", "1-3"
+    if (!field.octet.empty()) {
+        size_t dashPos = field.octet.find('-');
+        if (dashPos != std::string::npos) {
+            // Multi-byte field: "1-3"
+            field.startByte = std::stoi(field.octet.substr(0, dashPos)) - 1;  // Convert to 0-indexed
+            field.endByte = std::stoi(field.octet.substr(dashPos + 1)) - 1;
+        } else {
+            // Single byte field: "1"
+            field.startByte = std::stoi(field.octet) - 1;  // Convert to 0-indexed
+            field.endByte = field.startByte;
+        }
+    }
+
+    // Calculate bit length
+    field.bitLength = field.msb - field.lsb + 1;
+
+    return field;
 }
 
 QString XmlParser::getChildText(const QDomElement& parent,

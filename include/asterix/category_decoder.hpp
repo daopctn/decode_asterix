@@ -80,6 +80,11 @@ private:
 
     // Helper: format bytes as hex string
     std::string bytesToHex(const ByteVector& bytes);
+
+    // Helper: extract field value based on bit positions
+    FieldValue extractField(const ByteVector& data,
+                           size_t offset,
+                           const XmlField& fieldSpec);
 };
 
 } // namespace asterix

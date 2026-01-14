@@ -150,6 +150,19 @@ CategoryDecoder::DecodeResult CategoryDecoder::decodeFixed(const XmlDataItem& it
         result.item.setValueString(bytesToHex(rawBytes));
     }
 
+    // Extract individual fields if defined
+    for (size_t i = 0; i < itemSpec.fields.size(); ++i) {
+        const XmlField& fieldSpec = itemSpec.fields[i];
+        FieldValue fieldValue = extractField(data, offset, fieldSpec);
+
+        // Add to appropriate group or flat structure
+        if (!fieldSpec.group.empty()) {
+            result.item.addFieldToGroup(fieldSpec.group, fieldValue);
+        } else {
+            result.item.addField(fieldValue);
+        }
+    }
+
     result.bytesConsumed = length;
     result.status = Success;
     return result;
@@ -264,6 +277,64 @@ std::string CategoryDecoder::bytesToHex(const ByteVector& bytes) {
     }
 
     return oss.str();
+}
+
+FieldValue CategoryDecoder::extractField(const ByteVector& data,
+                                         size_t offset,
+                                         const XmlField& fieldSpec) {
+    FieldValue field;
+    field.name = fieldSpec.name;
+    field.description = fieldSpec.description;
+    field.bitLength = fieldSpec.bitLength;
+    field.group = fieldSpec.group;  // Set group name
+
+    // For multi-byte fields spanning several octets
+    int numBytes = fieldSpec.endByte - fieldSpec.startByte + 1;
+
+    if (numBytes == 1) {
+        // Single byte field - simple bit extraction
+        Byte byte = data[offset + fieldSpec.startByte];
+
+        // Extract bits: create mask and shift
+        // Example: msb=7, lsb=5 → mask = 0b11100000, shift right by lsb (5)
+        int shift = fieldSpec.lsb;
+        int maskBits = fieldSpec.msb - fieldSpec.lsb + 1;
+        Byte mask = ((1 << maskBits) - 1) << shift;
+
+        field.rawValue = (byte & mask) >> shift;
+
+    } else {
+        // Multi-byte field
+        // Extract all bytes first as big-endian value
+        uint64_t value = 0;
+        for (int i = 0; i < numBytes && i < 8; ++i) {
+            value = (value << 8) | data[offset + fieldSpec.startByte + i];
+        }
+
+        // Now extract the specific bits
+        // Total bits in all bytes
+        int totalBits = numBytes * 8;
+
+        // Calculate bit position from the right (LSB = 0)
+        // In ASTERIX, msb/lsb are within the field span
+        // For field spanning bytes 1-3 with msb=23, lsb=0:
+        //   - we want all 24 bits
+        int rightShift = (totalBits - 1) - fieldSpec.msb + fieldSpec.lsb;
+        int maskBits = fieldSpec.msb - fieldSpec.lsb + 1;
+        uint64_t mask = ((1ULL << maskBits) - 1);
+
+        field.rawValue = (value >> rightShift) & mask;
+    }
+
+    // Format display value
+    std::ostringstream oss;
+    oss << std::dec << field.rawValue;
+    if (field.bitLength <= 16) {
+        oss << " (0x" << std::hex << field.rawValue << ")";
+    }
+    field.displayValue = oss.str();
+
+    return field;
 }
 
 } // namespace asterix

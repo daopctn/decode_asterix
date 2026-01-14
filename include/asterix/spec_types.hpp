@@ -4,8 +4,26 @@
 #include "types.hpp"
 #include <map>
 #include <string>
+#include <vector>
 
 namespace asterix {
+
+// Represents a field within a data item
+struct XmlField {
+    std::string name;        // e.g., "SAC", "SIC", "STS"
+    std::string description; // Field description
+    std::string octet;       // e.g., "1", "1-2", "1-3"
+    int msb;                 // Most significant bit position
+    int lsb;                 // Least significant bit position
+    std::string group;       // Optional: group name (e.g., "Data Source", "Position")
+
+    // Computed values
+    int startByte;           // Starting byte (0-indexed)
+    int endByte;             // Ending byte (0-indexed)
+    int bitLength;           // Total bits in this field
+
+    XmlField() : msb(0), lsb(0), startByte(0), endByte(0), bitLength(0) {}
+};
 
 // Represents a parsed data item from XML specification
 struct XmlDataItem {
@@ -28,6 +46,9 @@ struct XmlDataItem {
     // Additional metadata
     std::string description;
     std::string unit;
+
+    // Field definitions (parsed from <field> elements)
+    std::vector<XmlField> fields;
 
     XmlDataItem()
         : frn(0), type(Fixed), fixedLength(0),
